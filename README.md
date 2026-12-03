@@ -8,10 +8,10 @@ Program Studi Teknologi Informasi, Fakultas Teknik, Universitas Teuku Umar (Seme
 - **Perangkat / Device ID:** `FG-UTU-01`
 - **Anggota Kelompok & Pembagian Tugas:**
   1. **Riza Juwanda** (2505903040063) — Integrasi Sistem, Pemrograman Arduino & NodeMCU, Web Dashboard, Sensor Perception Layer, Konfigurasi Cloud Blynk
-  2. **Ella Selpira** (2505903040052) — Perakitan Maket Rumah
+  2. **Ella Selpira** (2505903040052) — Perakitan Maket Rumah,Pengujian
   3. **Nuvia Asra** (2505903040067) — Penyusunan Laporan & Perakitan Maket Rumah
-  4. **Tasya Aulidia** (2505903040068) — Dokumentasi & Video Demo & Perakitan Maket Rumah
-  5. **Nadia Umayra** (2505903040032) — Pengujian & Alat Pembanding & Perakitan Maket Rumah
+  4. **Tasya Aulidia** (2505903040068) — Dokumentasi,Pengujian,Video Demo & Perakitan Maket Rumah
+  5. **Nadia Umayra** (2505903040032) — Pengujian,Alat Pembanding & Perakitan Maket Rumah
 
 ## Arsitektur Empat Lapisan IoT
 1. **Perception Layer:** Arduino UNO membaca **Flame Sensor** (digital), **DHT11** (suhu ruangan), dan **Water Level Sensor** (analog ADC `0–650` $\rightarrow$ `0–100%`), serta menggerakkan **Relay + Mini Water Pump**, **Active Buzzer**, **LED Merah**, dan **4-Digit 7-Segment**.
