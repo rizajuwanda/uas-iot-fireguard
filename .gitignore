@@ -1,0 +1,8 @@
+# Abaikan file kredensial WiFi & Token Blynk
+nodemcu-gateway/secrets.h
+web-dashboard/config.js
+
+# File sistem OS & editor
+.DS_Store
+Thumbs.db
+.vscode/

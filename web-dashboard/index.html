@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIREGUARD // Monochrome Glass Telemetry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Latar cahaya monokrom untuk menonjolkan efek Glassmorphism -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <div class="wrapper">
+    <!-- Header -->
+    <header class="glass topbar">
+      <div class="brand">
+        <div class="brand-mark">FG</div>
+        <div>
+          <h1>FIREGUARD <span class="thin">SYSTEM</span></h1>
+          <p class="subtitle">Real-Time Fire Detection &amp; Sprinkler Telemetry</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="glass-btn" id="audioToggleBtn" type="button">
+          <span class="btn-dot" id="audioDot"></span>
+          <span id="audioBtnText">Sirine Web: OFF</span>
+        </button>
+
+        <div class="status-chip" id="connBadge">
+          <span class="pulse-dot" id="connDot"></span>
+          <span id="connText">Connecting...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner Darurat -->
+    <section class="glass alert-banner" id="alertBanner">
+      <div class="alert-left">
+        <span class="alert-tag">CRITICAL</span>
+        <div>
+          <strong>KEBAKARAN TERDETEKSI</strong>
+          <p>Sensor api aktif. Anda dapat mematikan pompa atau alarm melalui sakelar override di bawah jika terjadi error sensor.</p>
+        </div>
+      </div>
+      <div class="alert-clock" id="alertTime">--:--:--</div>
+    </section>
+
+    <!-- 4 Kartu Metrik Real-Time -->
+    <section class="metrics-grid">
+      <article class="glass card">
+        <div class="card-head">
+          <span class="label">SUHU RUANGAN</span>
+          <span class="tag">DHT11 // V0</span>
+        </div>
+        <div class="big-value" id="tempValue">--.-<span class="unit">°C</span></div>
+        <div class="bar-track">
+          <div class="bar-fill" id="tempBar"></div>
+        </div>
+        <div class="card-foot">
+          <span>Ambang Bahaya: 45°C</span>
+          <span id="tempState">Normal</span>
+        </div>
+      </article>
+
+      <article class="glass card">
+        <div class="card-head">
+          <span class="label">SISA AIR TANGKI</span>
+          <span class="tag">LEVEL // V1</span>
+        </div>
+        <div class="big-value" id="waterValue">--<span class="unit">%</span></div>
+        <div class="bar-track">
+          <div class="bar-fill" id="waterBar"></div>
+        </div>
+        <div class="card-foot">
+          <span>Kalibrasi ADC: 650</span>
+          <span id="waterHint">Cukup</span>
+        </div>
+      </article>
+
+      <article class="glass card">
+        <div class="card-head">
+          <span class="label">SENSOR API</span>
+          <span class="tag">IR FLAME // V2</span>
+        </div>
+        <div class="state-box" id="fireStatus">AMAN</div>
+        <div class="card-foot">
+          <span>Deteksi Optik</span>
+          <span id="fireSub">Standby</span>
+        </div>
+      </article>
+
+      <article class="glass card">
+        <div class="card-head">
+          <span class="label">STATUS AKTUATOR</span>
+          <span class="tag">RELAY // V3</span>
+        </div>
+        <div class="state-box" id="pumpStatus">POMPA MATI</div>
+        <div class="card-foot">
+          <span>Alarm Buzzer</span>
+          <span id="alarmSub">Diam</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Bagian Tengah: Grafik Real-Time + Sakelar Kontrol Override -->
+    <section class="main-split">
+      <!-- Grafik Live -->
+      <article class="glass panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2>TELEMETRI REAL-TIME</h2>
+            <p>Pembaruan langsung setiap 1,5 detik (30 sampel terakhir)</p>
+          </div>
+          <div class="legend">
+            <span><i class="swatch solid"></i> Suhu (°C)</span>
+            <span><i class="swatch dashed"></i> Air (%)</span>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="liveChart"></canvas>
+        </div>
+      </article>
+
+      <!-- Kontrol Manual 2 Arah & Override -->
+      <article class="glass panel control-panel">
+        <div class="panel-head">
+          <div>
+            <h2>KONTROL &amp; OVERRIDE</h2>
+            <p>Sinkron otomatis dengan alat &amp; aplikasi Blynk HP</p>
+          </div>
+        </div>
+
+        <div class="control-list">
+          <div class="control-row" id="rowPump">
+            <div class="control-info">
+              <h3>Pompa Sprinkler</h3>
+              <p id="pumpModeDesc">Otomatis / Siaga</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="togglePump" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="control-row" id="rowAlarm">
+            <div class="control-info">
+              <h3>Alarm &amp; LED Darurat</h3>
+              <p id="alarmModeDesc">Otomatis / Siaga</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggleAlarm" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="override-note">
+          Switch otomatis menyala saat terjadi kebakaran. Geser ke <strong>OFF</strong> kapan saja untuk mematikan paksa jika sensor mengalami <em>false alarm</em>.
+        </div>
+      </article>
+    </section>
+
+    <!-- Log Aktivitas Real-Time -->
+    <section class="glass panel log-panel">
+      <div class="panel-head">
+        <div>
+          <h2>LOG AKTIVITAS LIVE</h2>
+          <p>Rekaman status sensor dan perintah kontrol</p>
+        </div>
+        <span class="sync-time" id="lastUpdate">Sinkronisasi: --:--:--</span>
+      </div>
+      <ul class="log-list" id="logList"></ul>
+    </section>
+  </div>
+
+  <!-- Letakkan file MP3 sirine kamu di folder yang sama dengan nama sirine.mp3 -->
+  <audio id="sirenAudio" src="sirine.mp3" loop preload="auto"></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
